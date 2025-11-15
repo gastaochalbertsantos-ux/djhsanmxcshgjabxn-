@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snoozahh - Your Personal Sleep Coach</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        .logo-tagline {
+            color: #e0e7ff;
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            padding: 45px;
+            margin-bottom: 30px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .card-subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .question-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 15px;
+            border-left: 4px solid #7e22ce;
+            transition: all 0.3s ease;
+        }
+
+        .question-section:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(126, 34, 206, 0.15);
+        }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #7e22ce;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        input[type="time"],
+        input[type="number"],
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7e22ce;
+            box-shadow: 0 0 0 4px rgba(126, 34, 206, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: #7e22ce;
+            color: white;
+            border-color: #7e22ce;
+            transform: scale(1.05);
+        }
+
+        .radio-option label:hover {
+            border-color: #7e22ce;
+            transform: translateY(-2px);
+        }
+
+        .slider-container {
+            margin-top: 15px;
+        }
+
+        .slider-value {
+            display: inline-block;
+            background: #7e22ce;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #e2e8f0 0%, #7e22ce 100%);
+            outline: none;
+            -webkit-appearance: none;
+            margin: 10px 0;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #7e22ce;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(126, 34, 206, 0.4);
+            transition: all 0.3s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(126, 34, 206, 0.6);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #7e22ce;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(126, 34, 206, 0.4);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #7e22ce 0%, #9333ea 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(126, 34, 206, 0.3);
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(126, 34, 206, 0.4);
+            background: linear-gradient(135deg, #6b21a8 0%, #7e22ce 100%);
+        }
+
+        .btn-analyze:active {
+            transform: translateY(-1px);
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .sleep-score {
+            display: inline-block;
+            background: linear-gradient(135deg, #7e22ce 0%, #9333ea 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(126, 34, 206, 0.3);
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .tip-card.excellent {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .tip-card.good {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .tip-card.warning {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .tip-card.alert {
+            border-color: #ef4444;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+
+        .tip-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .tip-content {
+            color: #475569;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .tip-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(126, 34, 206, 0.1);
+            color: #7e22ce;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .btn-new-entry {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #7e22ce;
+            border: 2px solid #7e22ce;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-new-entry:hover {
+            background: #7e22ce;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 25px;
+            }
+
+            .logo-text {
+                font-size: 2.5rem;
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .radio-options {
+                flex-direction: column;
+            }
+
+            .radio-option {
+                min-width: 100%;
+            }
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo">😴</div>
+            <h1 class="logo-text">Snoozahh</h1>
+            <p class="logo-tagline">Your Personal Sleep Coach</p>
+        </div>
+
+        <div class="card" id="questionsCard">
+            <div class="card-header">
+                <h2 class="card-title">Let's Analyze Your Sleep</h2>
+                <p class="card-subtitle">Answer these questions to get personalized sleep tips</p>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">1</span>
+                    How many hours did you sleep last night?
+                </label>
+                <input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="e.g., 7.5" required>
+                <p class="helper-text">Include naps if applicable</p>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">2</span>
+                    How would you rate your sleep quality?
+                </label>
+                <input type="range" id="sleepQuality" min="1" max="10" value="5">
+                <div class="slider-labels">
+                    <span>😫 Terrible</span>
+                    <span>😊 Excellent</span>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <span class="slider-value" id="qualityValue">5</span>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">3</span>
+                    How long did it take you to fall asleep?
+                </label>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="sleep1" name="fallAsleep" value="0-10" checked>
+                        <label for="sleep1">0-10 min</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="sleep2" name="fallAsleep" value="10-30">
+                        <label for="sleep2">10-30 min</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="sleep3" name="fallAsleep" value="30-60">
+                        <label for="sleep3">30-60 min</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="sleep4" name="fallAsleep" value="60+">
+                        <label for="sleep4">60+ min</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">4</span>
+                    How many times did you wake up during the night?
+                </label>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="wake0" name="nightWakes" value="0" checked>
+                        <label for="wake0">0 times</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="wake1" name="nightWakes" value="1-2">
+                        <label for="wake1">1-2 times</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="wake2" name="nightWakes" value="3-4">
+                        <label for="wake2">3-4 times</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="wake3" name="nightWakes" value="5+">
+                        <label for="wake3">5+ times</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">5</span>
+                    How do you feel right now?
+                </label>
+                <input type="range" id="energyLevel" min="1" max="10" value="5">
+                <div class="slider-labels">
+                    <span>😴 Exhausted</span>
+                    <span>⚡ Energized</span>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <span class="slider-value" id="energyValue">5</span>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">6</span>
+                    Did you consume caffeine after 2 PM yesterday?
+                </label>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="caff1" name="caffeine" value="yes">
+                        <label for="caff1">☕ Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="caff2" name="caffeine" value="no" checked>
+                        <label for="caff2">✓ No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">7</span>
+                    Did you use screens (phone, TV, tablet) within 1 hour of bedtime?
+                </label>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="screen1" name="screens" value="yes">
+                        <label for="screen1">📱 Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="screen2" name="screens" value="no" checked>
+                        <label for="screen2">✓ No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">8</span>
+                    Did you exercise yesterday?
+                </label>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="ex1" name="exercise" value="yes">
+                        <label for="ex1">🏃 Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="ex2" name="exercise" value="no" checked>
+                        <label for="ex2">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">9</span>
+                    How stressed were you before bed?
+                </label>
+                <input type="range" id="stressLevel" min="1" max="10" value="5">
+                <div class="slider-labels">
+                    <span>😌 Relaxed</span>
+                    <span>😰 Very Stressed</span>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <span class="slider-value" id="stressValue">5</span>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <label class="question-label">
+                    <span class="question-number">10</span>
+                    What was your bedroom environment like?
+                </label>
+                <div style="margin-bottom: 15px;">
+                    <label style="font-weight: 500; color: #475569; display: block; margin-bottom: 8px;">
+                        Temperature
+                    </label>
+                    <div class="radio-options">
+                        <div class="radio-option">
+                            <input type="radio" id="temp1" name="temperature" value="too-cold">
+                            <label for="temp1">❄️ Too Cold</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="temp2" name="temperature" value="perfect" checked>
+                            <label for="temp2">👌 Perfect</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="temp3" name="temperature" value="too-hot">
+                            <label for="temp3">🔥 Too Hot</label>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label style="font-weight: 500; color: #475569; display: block; margin-bottom: 8px;">
+                        Noise & Light Level
+                    </label>
+                    <div class="radio-options">
+                        <div class="radio-option">
+                            <input type="radio" id="env1" name="environment" value="quiet-dark" checked>
+                            <label for="env1">🌙 Quiet & Dark</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="env2" name="environment" value="some-noise">
+                            <label for="env2">🔊 Some Noise/Light</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="env3" name="environment" value="noisy-bright">
+                            <label for="env3">💡 Noisy & Bright</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-analyze" onclick="analyzeSleep()">
+                🔍 Analyze My Sleep
+            </button>
+        </div>
+
+        <div class="card results-section" id="resultsCard">
+            <div class="results-header">
+                <h2>Your Sleep Analysis</h2>
+                <div class="sleep-score" id="sleepScore">--</div>
+            </div>
+            <div id="tipsContainer"></div>
+            <button class="btn-new-entry" onclick="resetForm()">
+                Start New Analysis
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Update slider values in real-time
+        document.getElementById('sleepQuality').addEventListener('input', function() {
+            document.getElementById('qualityValue').textContent = this.value;
+        });
+
+        document.getElementById('energyLevel').addEventListener('input', function() {
+            document.getElementById('energyValue').textContent = this.value;
+        });
+
+        document.getElementById('stressLevel').addEventListener('input', function() {
+            document.getElementById('stressValue').textContent = this.value;
+        });
+
+        function analyzeSleep() {
+            const sleepHours = parseFloat(document.getElementById('sleepHours').value);
+            const sleepQuality = parseInt(document.getElementById('sleepQuality').value);
+            const fallAsleep = document.querySelector('input[name="fallAsleep"]:checked').value;
+            const nightWakes = document.querySelector('input[name="nightWakes"]:checked').value;
+            const energyLevel = parseInt(document.getElementById('energyLevel').value);
+            const caffeine = document.querySelector('input[name="caffeine"]:checked').value;
+            const screens = document.querySelector('input[name="screens"]:checked').value;
+            const exercise = document.querySelector('input[name="exercise"]:checked').value;
+            const stressLevel = parseInt(document.getElementById('stressLevel').value);
+            const temperature = document.querySelector('input[name="temperature"]:checked').value;
+            const environment = document.querySelector('input[name="environment"]:checked').value;
+
+            if (!sleepHours || sleepHours <= 0) {
+                alert('Please enter your sleep hours!');
+                return;
+            }
+
+            const tips = [];
+            let score = 50; // Base score
+
+            // Calculate sleep score
+            if (sleepHours >= 7 && sleepHours <= 9) {
+                score += 20;
+            } else if (sleepHours < 6) {
+                score -= 20;
+                tips.push({
+                    type: 'alert',
+                    icon: '⚠️',
+                    title: 'Insufficient Sleep Duration',
+                    content: 'You slept less than 6 hours. Adults need 7-9 hours of sleep per night for optimal health. Chronic sleep deprivation can affect your mood, memory, and overall health.',
+                    category: 'Sleep Duration'
+                });
+            } else if (sleepHours > 10) {
+                score -= 10;
+                tips.push({
+                    type: 'warning',
+                    icon: '💤',
+                    title: 'Oversleeping Detected',
+                    content: 'You slept more than 10 hours. While occasional long sleep is fine for recovery, consistently oversleeping may indicate underlying health issues or poor sleep quality.',
+                    category: 'Sleep Duration'
+                });
+            } else {
+                tips.push({
+                    type: 'excellent',
+                    icon: '✨',
+                    title: 'Great Sleep Duration!',
+                    content: 'You got ' + sleepHours + ' hours of sleep, which is within the recommended 7-9 hour range. Keep maintaining this healthy sleep schedule!',
+                    category: 'Sleep Duration'
+                });
+            }
+
+            // Sleep quality
+            score += (sleepQuality - 5) * 3;
+            if (sleepQuality <= 4) {
+                tips.push({
+                    type: 'alert',
+                    icon: '😞',
+                    title: 'Poor Sleep Quality',
+                    content: 'Your sleep quality was below average. Review the other tips to identify factors that may be disrupting your sleep. Consider keeping a sleep diary to track patterns.',
+                    category: 'Sleep Quality'
+                });
+            } else if (sleepQuality >= 8) {
+                tips.push({
+                    type: 'excellent',
+                    icon: '🌟',
+                    title: 'Excellent Sleep Quality!',
+                    content: 'You experienced high-quality sleep! Whatever you did last night, keep it up. Your body and mind are getting the restoration they need.',
+                    category: 'Sleep Quality'
+                });
+            }
+
+            // Fall asleep time
+            if (fallAsleep === '60+') {
+                score -= 15;
+                tips.push({
+                    type: 'alert',
+                    icon: '🕐',
+                    title: 'Difficulty Falling Asleep',
+                    content: 'Taking over an hour to fall asleep suggests insomnia symptoms. Try establishing a relaxing bedtime routine: dim lights, avoid screens, practice deep breathing, or try progressive muscle relaxation.',
+                    category: 'Sleep Onset'
+                });
+            } else if (fallAsleep === '30-60') {
+                score -= 5;
+                tips.push({
+                    type: 'warning',
+                    icon: '⏰',
+                    title: 'Longer Sleep Onset',
+                    content: 'It took 30-60 minutes to fall asleep. This is longer than ideal (15-20 minutes). Try going to bed only when sleepy, and if you can\'t fall asleep after 20 minutes, get up and do a quiet activity.',
+                    category: 'Sleep Onset'
+                });
+            } else if (fallAsleep === '0-10') {
+                tips.push({
+                    type: 'excellent',
+                    icon: '⚡',
+                    title: 'Quick Sleep Onset',
+                    content: 'You fell asleep very quickly! This indicates you were sufficiently tired and your body was ready for sleep. Great job!',
+                    category: 'Sleep Onset'
+                });
+            }
+
+            // Night wakings
+            if (nightWakes === '5+') {
+                score -= 15;
+                tips.push({
+                    type: 'alert',
+                    icon: '🔄',
+                    title: 'Frequent Night Wakings',
+                    content: 'Waking up 5+ times severely fragments your sleep. This prevents deep sleep and REM cycles. Avoid fluids 2 hours before bed, keep your room cool (60-67°F), and consider consulting a sleep specialist.',
+                    category: 'Sleep Maintenance'
+                });
+            } else if (nightWakes === '3-4') {
+                score -= 10;
+                tips.push({
+                    type: 'warning',
+                    icon: '⚠️',
+                    title: 'Multiple Night Wakings',
+                    content: 'Waking 3-4 times disrupts your sleep cycles. Ensure your bedroom is comfortable, avoid large meals before bed, and limit fluid intake in the evening.',
+                    category: 'Sleep Maintenance'
+                });
+            } else if (nightWakes === '1-2') {
+                score -= 3;
+                tips.push({
+                    type: 'good',
+                    icon: 'ℹ️',
+                    title: 'Minor Sleep Interruptions',
+                    content: 'Brief wakings 1-2 times per night are normal, especially with age. As long as you fall back asleep quickly, this shouldn\'t significantly impact your sleep quality.',
+                    category: 'Sleep Maintenance'
+                });
+            }
+
+            // Energy level
+            if (energyLevel <= 3) {
+                score -= 10;
